@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partnerschaft – geförderte Weiterbildung</title>
+<style>
+:root{--ink:#1c2230;--mut:#5b6475;--line:#e3e6ec;--acc:#2f4fd8;--acc2:#eef1ff;--ok:#127a4a;--okb:#e6f6ee;--warn:#9a5b00;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#e9ecf3;overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:56px 16px 64px}
+.slide{position:absolute;width:min(1000px,calc(100% - 32px));max-height:calc(100% - 120px);overflow:auto;background:#fff;border-radius:18px;padding:40px 48px;box-shadow:0 10px 40px rgba(20,30,60,.12);opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .35s}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.prev{transform:translateX(-40px)}
+.slide.title{background:linear-gradient(135deg,#2f4fd8,#5a3fd0);color:#fff}
+.slide.title h1{font-size:40px;line-height:1.15;margin:10px 0 16px}
+.slide.title p{font-size:19px;opacity:.95}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.title .kicker{color:#fff;opacity:.85}
+h2{font-size:28px;line-height:1.2;margin:6px 0 18px}
+p{margin:0 0 12px}
+.big{font-size:22px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.us{font-weight:700;color:var(--ok)}
+tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:18px;margin-bottom:4px}
+.tile span{color:var(--mut);font-size:15px}
+.stat b{font-size:30px;color:var(--acc)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow div{flex:1 1 160px;background:var(--acc2);border-radius:12px;padding:14px}
+.flow div.g{background:var(--okb)}
+.flow i{font-style:normal;align-self:center;color:var(--mut);font-size:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split .tile{border-width:2px}
+.split .a{border-color:var(--acc)}
+.split .b{border-color:var(--ok)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+label{font-size:13px;color:var(--mut);display:block}
+input,select{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.res div{background:var(--acc2);border-radius:12px;padding:14px}
+.res div.g{background:var(--okb)}
+.res b{display:block;font-size:26px}
+.res span{font-size:13px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.warn{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:12px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding-left:26px;position:relative;margin-bottom:9px}
+ul.chk li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+ul.no li:before{content:"✕";color:#b3261e}
+ol{padding-left:22px;margin:0}ol li{margin-bottom:9px}
+.top{position:fixed;top:12px;right:16px;display:flex;gap:8px;z-index:5}
+.top button,.nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.top button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.nav{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:5}
+.nav span{font-size:14px;color:var(--mut);min-width:60px;text-align:center}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--acc);transition:width .3s}
+[data-l="ru"]{display:none}
+body.ru [data-l="de"]{display:none}
+body.ru [data-l="ru"]{display:revert}
+@media (max-width:640px){.slide{padding:26px 20px}.slide.title h1{font-size:30px}h2{font-size:23px}.split{grid-template-columns:1fr}}
+@media print{body{overflow:visible;background:#fff}.deck{position:static;display:block;padding:0}.slide{position:static;opacity:1;transform:none;max-height:none;box-shadow:none;border:1px solid #ccc;margin:0 0 14px;break-after:page}.top,.nav,.prog{display:none}.title{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="top">
+  <button id="bde" class="on" onclick="L('de')">Deutsch</button>
+  <button id="bru" onclick="L('ru')">Русский</button>
+  <button onclick="print()">PDF</button>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="kicker" data-l="de">Partnerschaft · Dezember 2026</div>
+  <div class="kicker" data-l="ru">Партнёрство · декабрь 2026</div>
+  <h1 data-l="de">Geförderte Weiterbildung an Firmen vermitteln – und den Ertrag teilen</h1>
+  <h1 data-l="ru">Приводим фирмы на обучение с господдержкой – и делим доход</h1>
+  <p data-l="de">Oleksandr Kovalchuk &amp; Herr Shyjan<br>Vertriebspartnerschaft mit der Akademie für die Deutsche Wirtschaft</p>
+  <p data-l="ru">Олександр Ковальчук и господин Шиян<br>Партнёрство по продажам с Akademie für die Deutsche Wirtschaft</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Die Idee</div><div class="kicker" data-l="ru">Идея</div>
+  <h2 data-l="de">Firmen bekommen Weiterbildung fast kostenlos – wir bekommen Provision</h2>
+  <h2 data-l="ru">Фирмы получают обучение почти бесплатно – мы получаем комиссию</h2>
+  <div class="flow">
+    <div><b data-l="de">1. Wir finden Firmen</b><b data-l="ru">1. Находим фирмы</b><br><span data-l="de">mit Mitarbeitern, die sich weiterbilden sollen</span><span data-l="ru">где сотрудникам нужно обучение</span></div><i>→</i>
+    <div><b data-l="de">2. Die Agentur für Arbeit zahlt</b><b data-l="ru">2. Платит агентство по труду</b><br><span data-l="de">bis 100 % Kurs + bis 75 % Lohn</span><span data-l="ru">до 100 % курса + до 75 % зарплаты</span></div><i>→</i>
+    <div><b data-l="de">3. Die Akademie schult</b><b data-l="ru">3. Академия обучает</b><br><span data-l="de">online, mit Live-Dozenten</span><span data-l="ru">онлайн, с живым преподавателем</span></div><i>→</i>
+    <div class="g"><b data-l="de">4. Wir erhalten 20 %</b><b data-l="ru">4. Мы получаем 20 %</b><br><span data-l="de">und teilen 10 % / 10 %</span><span data-l="ru">и делим 10 % / 10 %</span></div>
+  </div>
+  <p class="big" style="margin-top:22px" data-l="de">Für die Firma entsteht ein echter Vorteil, für uns ein Einkommen ohne eigenes Produkt und ohne Lager.</p>
+  <p class="big" style="margin-top:22px" data-l="ru">Фирма получает реальную выгоду, мы – доход без своего продукта и без склада.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Wer steht dahinter?</div><div class="kicker" data-l="ru">Кто за этим стоит</div>
+  <h2>Akademie für die Deutsche Wirtschaft GmbH</h2>
+  <div class="grid" style="margin-bottom:16px">
+    <div class="tile stat"><b>1.846</b><span data-l="de">Kurse im Katalog</span><span data-l="ru">курсов в каталоге</span></div>
+    <div class="tile stat"><b>13+</b><span data-l="de">Akademien in der Gruppe</span><span data-l="ru">академий в группе</span></div>
+    <div class="tile stat"><b>AZAV</b><span data-l="de">zugelassen für Förderung</span><span data-l="ru">допуск к господдержке</span></div>
+  </div>
+  <ul class="chk">
+    <li data-l="de">Sitz: Lipperoder Str. 13, Lippstadt · HRB 5802, Amtsgericht Paderborn</li>
+    <li data-l="ru">Адрес: Lipperoder Str. 13, Липпштадт · HRB 5802, суд Падерборна</li>
+    <li data-l="de">Teil der Gruppe Education Partners, Investor: Odewald KMU</li>
+    <li data-l="ru">Входит в группу Education Partners, инвестор Odewald KMU</li>
+    <li data-l="de">Schwester-Akademien mit Bewertungen: Berger ~4★ (183), Developer Akademie ~4★ (298) auf Trustpilot</li>
+    <li data-l="ru">Академии группы с отзывами: Berger ~4★ (183), Developer Akademie ~4★ (298) на Trustpilot</li>
+    <li data-l="de">Online-Unterricht mit Dozenten, Zertifikat am Ende</li>
+    <li data-l="ru">Онлайн-занятия с преподавателем, в конце сертификат</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Das Verkaufsargument</div><div class="kicker" data-l="ru">Аргумент для фирмы</div>
+  <h2 data-l="de">So viel zahlt die Agentur für Arbeit (§ 82 SGB III)</h2>
+  <h2 data-l="ru">Сколько платит агентство по труду (§ 82 SGB III)</h2>
+  <table>
+    <tr><th data-l="de">Betriebsgröße</th><th data-l="ru">Размер фирмы</th><th data-l="de">Kursgebühren</th><th data-l="ru">Стоимость курса</th><th data-l="de">Lohn während des Kurses</th><th data-l="ru">Зарплата во время курса</th></tr>
+    <tr><td><span data-l="de">unter 50 Mitarbeiter</span><span data-l="ru">до 50 сотрудников</span></td><td><b><span data-l="de">bis</span><span data-l="ru">до</span> 100 %</b></td><td><b><span data-l="de">bis</span><span data-l="ru">до</span> 75 %</b></td></tr>
+    <tr><td>50–499</td><td><span data-l="de">bis</span><span data-l="ru">до</span> 50 %</td><td><span data-l="de">bis</span><span data-l="ru">до</span> 50 %</td></tr>
+    <tr><td><span data-l="de">ab 500</span><span data-l="ru">от 500</span></td><td><span data-l="de">bis</span><span data-l="ru">до</span> 25 %</td><td><span data-l="de">bis</span><span data-l="ru">до</span> 25 %</td></tr>
+  </table>
+  <p class="note" style="margin-top:12px" data-l="de">Bedingungen: Mitarbeiter fest angestellt · Ausbildung und letzte geförderte Weiterbildung mind. 2 Jahre her · Kurs über 120 Stunden, AZAV-zugelassen, passt zur Tätigkeit · Antrag vor Kursbeginn. Beste Zielgruppe: Firmen unter 50 Mitarbeitern.</p>
+  <p class="note" style="margin-top:12px" data-l="ru">Условия: сотрудник в штате · с профобразования и последнего субсидированного обучения прошло 2 года · курс больше 120 часов, с допуском AZAV, связан с работой · заявление до начала курса. Лучшая цель – фирмы до 50 сотрудников.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Was wir anbieten</div><div class="kicker" data-l="ru">Что предлагаем</div>
+  <h2 data-l="de">Themen und Beispielkurse</h2>
+  <h2 data-l="ru">Направления и примеры курсов</h2>
+  <div class="grid">
+    <div class="tile"><b data-l="de">KI &amp; Digitalisierung</b><b data-l="ru">ИИ и цифровизация</b><span data-l="de">KI-Manager, KI-Projektleiter, Copilot, Automatisierung</span><span data-l="ru">KI-Manager, KI-Projektleiter, Copilot, автоматизация</span></div>
+    <div class="tile"><b data-l="de">Büro &amp; Personal</b><b data-l="ru">Офис и персонал</b><span data-l="de">Personalmanagement (IHK), Assistenz, digitales Büro</span><span data-l="ru">Управление персоналом (IHK), ассистент, цифровой офис</span></div>
+    <div class="tile"><b data-l="de">Online-Marketing</b><b data-l="ru">Онлайн-маркетинг</b><span data-l="de">Social Media, E-Commerce, Employer Branding</span><span data-l="ru">Соцсети, интернет-торговля, бренд работодателя</span></div>
+    <div class="tile"><b>SAP · CAD · SPS</b><span data-l="de">SAP FI/CO/SD, AutoCAD, SolidWorks</span><span data-l="ru">SAP FI/CO/SD, AutoCAD, SolidWorks</span></div>
+    <div class="tile"><b data-l="de">Führung &amp; Lean</b><b data-l="ru">Руководство и Lean</b><span data-l="de">Change-Management, Agile, Six Sigma</span><span data-l="ru">Управление изменениями, agile, Six Sigma</span></div>
+    <div class="tile"><b data-l="de">IT &amp; Entwicklung</b><b data-l="ru">IT и разработка</b><span data-l="de">KI-Entwicklung, DevSecOps, Fachinformatiker</span><span data-l="ru">ИИ-разработка, DevSecOps, Fachinformatiker</span></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Preise und unser Ertrag</div><div class="kicker" data-l="ru">Цены и наш доход</div>
+  <h2 data-l="de">Was ein Kurs kostet – und was davon bei uns ankommt</h2>
+  <h2 data-l="ru">Сколько стоит курс – и сколько из этого получаем мы</h2>
+  <table id="pt">
+    <tr><th data-l="de">Kurs</th><th data-l="ru">Курс</th><th class="n" data-l="de">Preis</th><th class="n" data-l="ru">Цена</th><th class="n" data-l="de">Provision gesamt</th><th class="n" data-l="ru">Комиссия всего</th><th class="n">Kovalchuk</th><th class="n">Shyjan</th></tr>
+  </table>
+  <p class="note" style="margin-top:12px" data-l="de">Provision: 20 % auf den Netto-Schulungswert, Teilung 50/50 = je 10 %. Ausnahme: das EU-AI-Act-Paket (ohne Förderung) mit 15 % laut Handout.</p>
+  <p class="note" style="margin-top:12px" data-l="ru">Комиссия: 20 % от стоимости обучения без НДС, делим пополам = по 10 %. Исключение: пакет EU AI Act (без субсидии) – по описанию 15 %.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Aufteilung</div><div class="kicker" data-l="ru">Деление</div>
+  <h2 data-l="de">Wie wir die 20 % teilen</h2>
+  <h2 data-l="ru">Как делим 20 %</h2>
+  <div class="split">
+    <div class="tile a"><b>Kovalchuk – 10 %</b>
+      <ul class="chk">
+        <li data-l="de">Vertrag mit der Akademie</li><li data-l="ru">Договор с академией</li>
+        <li data-l="de">Beratung der Firma zur Förderung</li><li data-l="ru">Консультация фирмы по субсидии</li>
+        <li data-l="de">Kursauswahl und Antrag begleiten</li><li data-l="ru">Подбор курса и сопровождение заявления</li>
+        <li data-l="de">Abrechnung und Auszahlung an den Partner</li><li data-l="ru">Расчёты и выплата партнёру</li>
+      </ul></div>
+    <div class="tile b"><b>Shyjan – 10 %</b>
+      <ul class="chk">
+        <li data-l="de">Kontakte zu Firmen und Inhabern</li><li data-l="ru">Контакты с фирмами и владельцами</li>
+        <li data-l="de">Erstgespräch vereinbaren</li><li data-l="ru">Договориться о первой встрече</li>
+        <li data-l="de">Beim Termin dabei sein, Vertrauen herstellen</li><li data-l="ru">Быть на встрече, создавать доверие</li>
+        <li data-l="de">Weiterempfehlungen im eigenen Netzwerk</li><li data-l="ru">Рекомендации в своём кругу</li>
+      </ul></div>
+  </div>
+  <p class="note" style="margin-top:14px" data-l="de">Die Akademie zahlt an Herrn Kovalchuk. Herr Kovalchuk zahlt den Anteil von Herrn Shyjan innerhalb von 14 Tagen nach Eingang weiter – gegen Rechnung.</p>
+  <p class="note" style="margin-top:14px" data-l="ru">Академия платит господину Ковальчуку. Ковальчук перечисляет долю господина Шияна в течение 14 дней после поступления – по счёту.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Rechnung</div><div class="kicker" data-l="ru">Расчёт</div>
+  <h2 data-l="de">Was wir im Jahr verdienen können</h2>
+  <h2 data-l="ru">Сколько можем заработать за год</h2>
+  <div class="calc">
+    <label><span data-l="de">Firmen pro Jahr</span><span data-l="ru">Фирм в год</span><input id="cf" type="number" min="0" value="6"></label>
+    <label><span data-l="de">Teilnehmer pro Firma</span><span data-l="ru">Участников на фирму</span><input id="cp" type="number" min="1" value="2"></label>
+    <label><span data-l="de">Ø Kurspreis (€)</span><span data-l="ru">Средняя цена курса (€)</span>
+      <select id="cc"><option value="4029">4.029 – KI-Manager</option><option value="9641">9.641 – KI-Projektleiter</option><option value="19467">19.467 – KI-Projekt- &amp; Digitalisierungsmanager</option></select></label>
+  </div>
+  <div class="res">
+    <div><span data-l="de">Umsatz Kurse</span><span data-l="ru">Оборот по курсам</span><b id="o1"></b></div>
+    <div><span data-l="de">Provision 20 %</span><span data-l="ru">Комиссия 20 %</span><b id="o2"></b></div>
+    <div class="g"><span data-l="de">Kovalchuk 10 %</span><span data-l="ru">Ковальчук 10 %</span><b id="o3"></b></div>
+    <div class="g"><span data-l="de">Shyjan 10 %</span><span data-l="ru">Шиян 10 %</span><b id="o4"></b></div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th data-l="de">Szenario</th><th data-l="ru">Сценарий</th><th data-l="de">Annahme</th><th data-l="ru">Допущение</th><th class="n" data-l="de">je Partner / Jahr</th><th class="n" data-l="ru">каждому / год</th></tr>
+    <tr><td data-l="de">Vorsichtig</td><td data-l="ru">Осторожно</td><td data-l="de">3 Firmen × 1 KI-Manager</td><td data-l="ru">3 фирмы × 1 KI-Manager</td><td class="n us" id="s1"></td></tr>
+    <tr><td data-l="de">Realistisch</td><td data-l="ru">Реально</td><td data-l="de">6 Firmen × 2 KI-Manager</td><td data-l="ru">6 фирм × 2 KI-Manager</td><td class="n us" id="s2"></td></tr>
+    <tr><td data-l="de">Stark</td><td data-l="ru">Сильно</td><td data-l="de">12 Firmen × 2 Teilnehmer, Mix bis 9.641 €</td><td data-l="ru">12 фирм × 2 участника, курсы до 9 641 €</td><td class="n us" id="s3"></td></tr>
+  </table>
+  <div class="warn" data-l="de">Wichtig: Das Geld kommt erst, wenn die Agentur bewilligt hat und der Kurs läuft. Vom ersten Gespräch bis zur Zahlung vergehen realistisch 2–4 Monate.</div>
+  <div class="warn" data-l="ru">Важно: деньги приходят только после одобрения агентства и начала курса. От первой встречи до выплаты реально проходит 2–4 месяца.</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Spielregeln</div><div class="kicker" data-l="ru">Правила</div>
+  <h2 data-l="de">Damit es sauber und dauerhaft funktioniert</h2>
+  <h2 data-l="ru">Чтобы всё было чисто и надолго</h2>
+  <div class="split">
+    <div><ul class="chk">
+      <li data-l="de">Ehrlich beraten: Förderung entscheidet die Agentur, nie zusagen</li><li data-l="ru">Честно консультируем: решает агентство, ничего не обещаем</li>
+      <li data-l="de">Nur passende Kurse für die jeweilige Stelle</li><li data-l="ru">Только курсы, связанные с работой сотрудника</li>
+      <li data-l="de">Kontaktdaten nur mit Einwilligung weitergeben</li><li data-l="ru">Контакты передаём только с согласия</li>
+      <li data-l="de">Jeder versteuert seinen Anteil selbst (Gewerbe, Rechnung)</li><li data-l="ru">Каждый сам платит налоги со своей доли (Gewerbe, счёт)</li>
+    </ul></div>
+    <div><ul class="chk no">
+      <li data-l="de">Keine Provision an Firmen oder Mitarbeiter weitergeben</li><li data-l="ru">Не делимся комиссией с фирмой или сотрудниками</li>
+      <li data-l="de">Kein „0 € für alles“ versprechen – Lohnanteil offen ansprechen</li><li data-l="ru">Не обещаем «всё за 0 €» – долю зарплаты называем открыто</li>
+      <li data-l="de">Keine Kurse für Arbeitslose (Bildungsgutschein) anbieten</li><li data-l="ru">Не предлагаем курсы для безработных (Bildungsgutschein)</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker" data-l="de">Start</div><div class="kicker" data-l="ru">Старт</div>
+  <h2 data-l="de">Nächste Schritte</h2>
+  <h2 data-l="ru">Следующие шаги</h2>
+  <ol>
+    <li data-l="de"><b>Partnervereinbarung</b> schriftlich: 10 % / 10 %, Auszahlung, Kundenschutz.</li>
+    <li data-l="ru"><b>Партнёрское соглашение</b> письменно: 10 % / 10 %, выплаты, защита клиентов.</li>
+    <li data-l="de"><b>Liste mit 10–20 Firmen</b> aus dem Netzwerk von Herrn Shyjan, am besten unter 50 Mitarbeitern.</li>
+    <li data-l="ru"><b>Список из 10–20 фирм</b> из круга господина Шияна, лучше до 50 сотрудников.</li>
+    <li data-l="de"><b>Erste drei Termine</b> gemeinsam – Herr Kovalchuk berät, Herr Shyjan öffnet die Tür.</li>
+    <li data-l="ru"><b>Первые три встречи</b> вместе – Ковальчук консультирует, господин Шиян открывает двери.</li>
+    <li data-l="de"><b>Erster Antrag</b> bei der Agentur für Arbeit, danach Ablauf wiederholen.</li>
+    <li data-l="ru"><b>Первое заявление</b> в агентство по труду, дальше повторяем схему.</li>
+  </ol>
+  <p style="margin-top:22px"><b>Oleksandr Kovalchuk</b> · +49 176 84918760 · info@d-bridge.eu · d-bridge.eu</p>
+</section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(i-1)">←</button><span id="cnt"></span><button onclick="go(i+1)">→</button>
+</div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});cnt.textContent=(i+1)+' / '+S.length;prog.style.width=((i+1)/S.length*100)+'%'}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(i+(d<0?1:-1))});
+function L(l){document.body.classList.toggle('ru',l==='ru');document.documentElement.lang=l;bde.classList.toggle('on',l==='de');bru.classList.toggle('on',l==='ru')}
+const f=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const P=[['KI-Manager (362 UE)',4029,.2],['KI-Projektleiter (460 UE)',9641,.2],['KI-Projekt- & Digitalisierungsmanager (1.050 UE)',19467,.2],['Personalmanagement (IHK, 8 Mon.)',1352,.2],['EU AI Act – Paket bis 50 MA',999,.15]];
+P.forEach(([n,p,r])=>{const c=Math.round(p*r);pt.insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td class="n">${f(p)}</td><td class="n">${f(c)}${r!==.2?' (15 %)':''}</td><td class="n us">${f(c/2)}</td><td class="n us">${f(c/2)}</td></tr>`)});
+function calc(){const t=(+cf.value||0)*(+cp.value||1)*(+cc.value);o1.textContent=f(t);o2.textContent=f(t*.2);o3.textContent=f(t*.1);o4.textContent=f(t*.1)}
+['cf','cp','cc'].forEach(x=>document.getElementById(x).addEventListener('input',calc));calc();
+s1.textContent=f(3*4029*.1);s2.textContent=f(12*4029*.1);s3.textContent=f(24*(4029+9641)/2*.1);
+go(0);
+</script>
+</body>
+</html>
